@@ -1,0 +1,29 @@
+@font-face {
+  font-family: 'Lalezar';
+  src: url('/assets/fonts/Lalezar-Regular.ttf') format('truetype');
+  font-display: block;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #02104a;
+  font-family: 'Lalezar', system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+input {
+  -webkit-user-select: text;
+  user-select: text;
+}

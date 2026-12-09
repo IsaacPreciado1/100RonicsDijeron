@@ -1,0 +1,143 @@
+<app-stage [width]="1920" [height]="1280" [class.no-cursor]="started()">
+  @let s = state();
+
+  @switch (s.screen) {
+    <!-- ===================== INICIO ===================== -->
+    @case ('inicio') {
+      <img class="logo-big pop-in" src="assets/img/logo.png" alt="100 Ronic Dijeron" />
+    }
+
+    <!-- ===================== RONDA N ===================== -->
+    @case ('ronda') {
+      <div class="ronda-intro" [class.with-mult]="mult() > 1">
+        <img class="logo-mid" src="assets/img/logo.png" alt="" />
+        <div class="ronda-title zoom-in">Ronda {{ s.ronda + 1 }}</div>
+        @if (mult() > 1) {
+          <div class="ronda-mult zoom-in delay">Puntos X{{ mult() }}</div>
+        }
+      </div>
+    }
+
+    <!-- ===================== TABLERO ===================== -->
+    @case ('tablero') {
+      <!-- Marcadores -->
+      @for (t of teams; track t) {
+        <div class="team" [class.right]="t === 1" [class.turn]="s.turn === t">
+          <img src="assets/img/caja-equipo.png" alt="" />
+          <span class="team-name">{{ teamNames[t] }}</span>
+          <span class="team-score"><app-count-up [value]="s.scores[t]" /></span>
+          <div class="team-strikes">
+            @for (k of range(s.strikes[t]); track k) {
+              <img src="assets/img/strike-x.png" alt="X" />
+            }
+          </div>
+          @if (s.steal === t) {
+            <div class="steal-tag">¡ROBO!</div>
+          }
+        </div>
+      }
+
+      <img class="logo-small" src="assets/img/logo.png" alt="" />
+
+      <div class="question"><app-txt [text]="ronda()?.pregunta" /></div>
+
+      <div class="answers" [style.--step.px]="barStep()">
+        @for (r of ronda()?.respuestas ?? []; track $index; let i = $index) {
+          @let st = s.answers.at(i) ?? 'hidden';
+          <div class="bar" [style.top.px]="i * barStep()">
+            <img src="assets/img/barra-respuesta.png" alt="" />
+            @if (st === 'hidden') {
+              <div class="bar-content hidden">
+                <span class="num">{{ i + 1 }}</span>
+              </div>
+            } @else {
+              <div
+                class="bar-content"
+                [class.flip]="!preRevealed.has(s.juego + '-' + s.ronda + '-' + i)"
+                [class.shown]="st === 'shown'"
+              >
+                <span class="text"><app-txt [text]="r.texto" /></span>
+                <span class="pts">{{ r.puntos }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      @if (mult() > 1) {
+        <div class="mult-tag">Puntos X{{ mult() }}</div>
+      }
+
+      <!-- Banner de ganador de ronda -->
+      @if (s.showBanner && bannerReady() && s.roundWinner !== null) {
+        <div class="dim"></div>
+        <div class="winner-banner zoom-in">
+          <img [src]="bannerSrc()" alt="Ganador" />
+          <span class="banner-pts">{{ s.roundScores[s.roundWinner] }}</span>
+        </div>
+      }
+    }
+
+    <!-- ===================== FINAL ===================== -->
+    @case ('final') {
+      <div class="confetti">
+        @for (c of confetti; track $index) {
+          <i
+            [style.left.%]="c.left"
+            [style.animation-delay.s]="c.delay"
+            [style.animation-duration.s]="c.duration"
+            [style.background]="c.color"
+            [style.width.px]="c.size"
+            [style.height.px]="c.size * 0.45"
+            [style.rotate.deg]="c.rotate"
+          ></i>
+        }
+      </div>
+      <img class="logo-final" src="assets/img/logo.png" alt="" />
+      @if (winnerTeam() !== null) {
+        <div class="final-title zoom-in">¡GANADOR!</div>
+        <div class="final-team zoom-in delay">{{ teamNames[winnerTeam()!] }}</div>
+      } @else {
+        <div class="final-title zoom-in">¡EMPATE!</div>
+      }
+      <div class="final-scores">
+        @for (t of teams; track t) {
+          <div class="final-box" [class.win]="winnerTeam() === t">
+            <img src="assets/img/caja-equipo.png" alt="" />
+            <span class="team-name">{{ teamNames[t] }}</span>
+            <span class="team-score">{{ s.scores[t] }}</span>
+          </div>
+        }
+      </div>
+    }
+  }
+
+  <!-- ===================== OVERLAYS ===================== -->
+  @if (strikeOverlay(); as so) {
+    <div class="strike-overlay">
+      @for (k of range(so.count); track k) {
+        <img src="assets/img/strike-x.png" alt="X" [style.animation-delay.ms]="k * 90" />
+      }
+    </div>
+  }
+
+  @if (teamBackOverlay()) {
+    <div class="dim"></div>
+    <img class="teamback zoom-in shake" src="assets/img/team-back.png" alt="Team Back" />
+  }
+</app-stage>
+
+@if (!started()) {
+  <button class="start-overlay" (click)="start()">
+    <img src="assets/img/logo.png" alt="" />
+    <span>Haz clic para iniciar la pantalla</span>
+    <small>(activa el sonido y la pantalla completa)</small>
+  </button>
+}
+
+@if (started() && !connected()) {
+  <div class="status-pill">Conectando con el servidor…</div>
+}
+@if (dataError()) {
+  <div class="status-pill error">{{ dataError() }}</div>
+}

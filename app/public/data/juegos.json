@@ -1,0 +1,68 @@
+{
+  "juegos": [
+    {
+      "nombre": "Juego 1",
+      "rondas": [
+        {
+          "pregunta": "¿Qué excusa da un compañero cuando llega tarde al trabajo?",
+          "respuestas": [
+            { "texto": "Había mucho tráfico", "puntos": 35 },
+            { "texto": "No sonó mi alarma", "puntos": 30 },
+            { "texto": "Me quedé dormido", "puntos": 15 },
+            { "texto": "Falló mi carro", "puntos": 8 },
+            { "texto": "No quería venir", "puntos": 3 }
+          ]
+        },
+        {
+          "pregunta": "(Ejemplo) ¿Qué no puede faltar en una posada?",
+          "respuestas": [
+            { "texto": "Piñata", "puntos": 40 },
+            { "texto": "Ponche", "puntos": 25 },
+            { "texto": "Tamales", "puntos": 20 },
+            { "texto": "Aguinaldo", "puntos": 10 }
+          ]
+        },
+        {
+          "pregunta": "(Ejemplo) ¿Qué se pide en el intercambio de regalos?",
+          "respuestas": [
+            { "texto": "Tarjeta de regalo", "puntos": 45 },
+            { "texto": "Termo", "puntos": 30 },
+            { "texto": "Botella", "puntos": 15 }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Juego 2",
+      "rondas": [
+        {
+          "pregunta": "(Ejemplo) ¿Qué hace la gente en una junta aburrida?",
+          "respuestas": [
+            { "texto": "Ver el celular", "puntos": 38 },
+            { "texto": "Dormirse", "puntos": 27 },
+            { "texto": "Hacer dibujitos", "puntos": 16 },
+            { "texto": "Comer", "puntos": 10 },
+            { "texto": "Fingir que anota", "puntos": 5 }
+          ]
+        },
+        {
+          "pregunta": "(Ejemplo) ¿Qué es lo primero que haces al llegar a la oficina?",
+          "respuestas": [
+            { "texto": "Café", "puntos": 50 },
+            { "texto": "Revisar correo", "puntos": 25 },
+            { "texto": "Saludar", "puntos": 12 },
+            { "texto": "Desayunar", "puntos": 8 }
+          ]
+        },
+        {
+          "pregunta": "(Ejemplo) ¿Qué haces con tu aguinaldo?",
+          "respuestas": [
+            { "texto": "Pagar deudas", "puntos": 48 },
+            { "texto": "Regalos", "puntos": 30 },
+            { "texto": "Ahorrarlo", "puntos": 12 }
+          ]
+        }
+      ]
+    }
+  ]
+}

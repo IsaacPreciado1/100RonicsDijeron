@@ -1,0 +1,242 @@
+<app-stage [width]="1194" [height]="834">
+  @let s = state();
+
+  @switch (s.screen) {
+    <!-- ===================== INICIO ===================== -->
+    @case ('inicio') {
+      <img class="logo-inicio" src="assets/img/logo.png" alt="100 Ronic Dijeron" />
+
+      <div class="picker">
+        <div class="picker-label">Elige el juego</div>
+        <div class="pills">
+          @for (j of juegos(); track $index; let i = $index) {
+            <button class="pill" [class.active]="s.juego === i" (click)="selectJuego(i)">
+              {{ j.nombre }}
+            </button>
+          } @empty {
+            <span class="muted">Cargando preguntas…</span>
+          }
+        </div>
+      </div>
+
+      <button class="img-btn btn-comenzar" (click)="comenzarJuego()" [disabled]="!juego()">
+        <img src="assets/img/btn-comenzar.png" alt="Comenzar" />
+      </button>
+    }
+
+    <!-- ===================== RONDA N ===================== -->
+    @case ('ronda') {
+      <div class="juego-tag">{{ juego()?.nombre }}</div>
+      <img class="logo-ronda" src="assets/img/logo.png" alt="" />
+      <div class="ronda-title">Ronda {{ s.ronda + 1 }}</div>
+      @if (mult() > 1) {
+        <div class="ronda-mult">Puntos X{{ mult() }}</div>
+      }
+      <button class="img-btn btn-comenzar" (click)="comenzarRonda()">
+        <img src="assets/img/btn-comenzar.png" alt="Comenzar" />
+      </button>
+      <button class="round-btn edit-btn" (click)="editing.set(true)" aria-label="Editar">✎</button>
+    }
+
+    <!-- ===================== TABLERO ===================== -->
+    @case ('tablero') {
+      <!-- X por equipo -->
+      @for (t of teams; track t) {
+        <div class="xs" [class.right]="t === 1">
+          @for (k of strikeSlots; track k) {
+            <button
+              class="x-btn"
+              [class.on]="k < s.strikes[t]"
+              [disabled]="s.roundOver"
+              (click)="strike(t, k)"
+            >
+              <img src="assets/img/btn-x.png" alt="X" />
+            </button>
+          }
+        </div>
+      }
+
+      <!-- Equipos (tocar para dar el turno) -->
+      @for (t of teams; track t) {
+        <button
+          class="team"
+          [class.right]="t === 1"
+          [class.turn]="s.turn === t"
+          [class.steal]="s.steal === t"
+          (click)="setTurn(t)"
+        >
+          <img src="assets/img/caja-equipo.png" alt="" />
+          <span class="team-name">{{ teamNames[t] }}</span>
+          <span class="team-turn">
+            @if (s.steal === t) {
+              Robando
+            } @else if (s.turn === t) {
+              En turno
+            }
+          </span>
+        </button>
+      }
+
+      <div class="question"><app-txt [text]="ronda()?.pregunta" /></div>
+
+      <!-- Respuestas -->
+      <div class="answers">
+        @for (r of ronda()?.respuestas ?? []; track $index; let i = $index) {
+          @let st = s.answers.at(i) ?? 'hidden';
+          <button
+            class="bar"
+            [class.hidden]="st === 'hidden'"
+            [class.guessed]="st === 'guessed'"
+            [class.shown]="st === 'shown'"
+            [style.top.px]="i * barStep()"
+            [style.height.px]="barStep() - 5"
+            [disabled]="st !== 'hidden' || (!s.roundOver && s.turn === null)"
+            (click)="tapAnswer(i)"
+          >
+            <img src="assets/img/barra-respuesta.png" alt="" />
+            <span class="num">{{ i + 1 }}</span>
+            <span class="text"><app-txt [text]="r.texto" /></span>
+            <span class="pts">{{ r.puntos }}</span>
+            @if (st === 'guessed' && s.answerTeam[i] !== null) {
+              <span class="badge">E{{ s.answerTeam[i]! + 1 }}</span>
+            }
+            @if (st === 'shown') {
+              <span class="badge gray">sin pts</span>
+            }
+          </button>
+        }
+      </div>
+
+      <!-- Columna izquierda: ayuda -->
+      <div class="side left">
+        <div class="hint" [class.alert]="s.steal !== null">{{ hint() }}</div>
+        @if (s.roundOver && s.roundWinner !== null) {
+          <button class="chip" (click)="toggleBanner()">
+            {{ s.showBanner ? 'Ocultar ganador' : 'Mostrar ganador' }}
+          </button>
+        }
+      </div>
+
+      <!-- Columna derecha: marcador -->
+      <div class="side right">
+        <div class="round-info">
+          {{ juego()?.nombre }} · Ronda {{ s.ronda + 1 }}/{{ totalRondas() }}
+          @if (mult() > 1) {
+            · X{{ mult() }}
+          }
+        </div>
+        @for (t of teams; track t) {
+          <div class="score-row">
+            <span>{{ teamNames[t] }}</span>
+            <b>{{ s.scores[t] }}</b>
+          </div>
+        }
+      </div>
+
+      <button class="round-btn edit-btn" (click)="editing.set(true)" aria-label="Editar">✎</button>
+
+      <div class="next-label">{{ nextLabel() }}</div>
+      <button class="img-btn btn-siguiente" (click)="siguiente()">
+        <img src="assets/img/btn-siguiente.png" alt="Siguiente" />
+      </button>
+    }
+
+    <!-- ===================== FINAL ===================== -->
+    @case ('final') {
+      <img class="logo-ronda" src="assets/img/logo.png" alt="" />
+      @if (finalWinner() !== null) {
+        <div class="final-title">¡Ganó el {{ teamNames[finalWinner()!] }}!</div>
+      } @else {
+        <div class="final-title">¡Empate!</div>
+      }
+      <div class="final-scores">
+        @for (t of teams; track t) {
+          <div class="final-score" [class.win]="finalWinner() === t">
+            <span>{{ teamNames[t] }}</span>
+            <b>{{ s.scores[t] }}</b>
+          </div>
+        }
+      </div>
+      <div class="next-label">Elegir siguiente juego</div>
+      <button class="img-btn btn-siguiente" (click)="nuevoJuego()">
+        <img src="assets/img/btn-siguiente.png" alt="Siguiente" />
+      </button>
+      <button class="round-btn edit-btn" (click)="editing.set(true)" aria-label="Editar">✎</button>
+    }
+  }
+
+  <!-- ===================== EDICIÓN (lápiz) ===================== -->
+  @if (editing()) {
+    <div class="modal-backdrop" (click)="editing.set(false)"></div>
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Corregir</h2>
+        <button class="chip" (click)="editing.set(false)">Cerrar ✕</button>
+      </div>
+
+      <div class="edit-teams">
+        @for (t of teams; track t) {
+          <div class="edit-team">
+            <h3>{{ teamNames[t] }}</h3>
+            <div class="row">
+              <button class="chip" (click)="adjust(t, -10)">−10</button>
+              <button class="chip" (click)="adjust(t, -1)">−1</button>
+              <input
+                type="number"
+                inputmode="numeric"
+                [value]="s.scores[t]"
+                (change)="setScore(t, $event)"
+              />
+              <button class="chip" (click)="adjust(t, 1)">+1</button>
+              <button class="chip" (click)="adjust(t, 10)">+10</button>
+            </div>
+            @if (s.screen === 'tablero') {
+              <div class="row">
+                <span class="muted">Strikes</span>
+                @for (v of [0, 1, 2, 3]; track v) {
+                  <button
+                    class="chip"
+                    [class.active]="s.strikes[t] === v"
+                    (click)="setStrikes(t, v)"
+                  >
+                    {{ v }}
+                  </button>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      @if (s.screen === 'tablero') {
+        <h3>Respuestas reveladas</h3>
+        <div class="edit-answers">
+          @for (r of ronda()?.respuestas ?? []; track $index; let i = $index) {
+            @if (s.answers[i] !== 'hidden') {
+              <button class="chip" (click)="hideAnswer(i)">Ocultar “{{ r.texto }}”</button>
+            }
+          } @empty {
+            <span class="muted">—</span>
+          }
+        </div>
+      }
+
+      <div class="modal-actions">
+        @if (s.screen === 'tablero' && s.roundOver) {
+          <button class="chip" (click)="reopenRound()">Reabrir ronda</button>
+        }
+        @if (s.screen === 'tablero') {
+          <button class="chip" (click)="reiniciarRonda()">Reiniciar ronda</button>
+        }
+        <button class="chip danger" (click)="volverInicio()">Volver al inicio</button>
+      </div>
+    </div>
+  }
+
+  @if (!connected()) {
+    <div class="conn">Sin conexión con la PC… reintentando</div>
+  }
+  @if (dataError()) {
+    <div class="conn error">{{ dataError() }}</div>
+  }
+</app-stage>

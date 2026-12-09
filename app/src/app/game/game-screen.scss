@@ -1,0 +1,523 @@
+// Todas las medidas son en px del frame de Figma (1920 x 1280).
+
+:host {
+  display: block;
+}
+
+app-stage.no-cursor {
+  cursor: none;
+}
+
+.abs {
+  position: absolute;
+}
+
+// ---------------- Inicio ----------------
+.logo-big {
+  position: absolute;
+  left: 468px;
+  top: 174px;
+  width: 984px;
+}
+
+// ---------------- Ronda N ----------------
+.ronda-intro {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  color: #fff;
+
+  .logo-mid {
+    position: absolute;
+    left: 791px;
+    top: 189px;
+    width: 338px;
+  }
+  .ronda-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 485px;
+    height: 470px;
+    font-size: 300px;
+    line-height: 470px;
+    text-shadow: 0 10px 30px rgba(0, 0, 40, 0.45);
+  }
+  &.with-mult {
+    .logo-mid {
+      top: 120px;
+    }
+    .ronda-title {
+      top: 396px;
+    }
+  }
+  .ronda-mult {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 690px;
+    height: 235px;
+    font-size: 150px;
+    line-height: 235px;
+    color: #ffd23f;
+    text-shadow:
+      0 6px 0 #b86a00,
+      0 12px 30px rgba(0, 0, 40, 0.5);
+  }
+}
+
+// ---------------- Tablero ----------------
+.team {
+  position: absolute;
+  left: 23px;
+  top: 62px;
+  width: 593px;
+  height: 172px;
+  color: #fff;
+  text-align: center;
+  transition: filter 0.3s;
+
+  &.right {
+    left: 1293px;
+  }
+  > img {
+    width: 100%;
+    display: block;
+  }
+  &.turn > img {
+    animation: turn-glow 1.4s ease-in-out infinite;
+  }
+}
+
+.team-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7px;
+  font-size: 34px;
+  line-height: 55px;
+}
+
+.team-score {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52px;
+  font-size: 104px;
+  line-height: 157px;
+  text-shadow: 0 4px 12px rgba(0, 0, 40, 0.5);
+}
+
+.team-strikes {
+  position: absolute;
+  top: 192px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+
+  img {
+    width: 62px;
+    animation: pop-in 0.4s 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+}
+
+.steal-tag {
+  position: absolute;
+  top: 190px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 28px 0;
+  border-radius: 40px;
+  background: linear-gradient(#ffdf5e, #ffa800);
+  color: #7a1500;
+  font-size: 40px;
+  line-height: 60px;
+  box-shadow: 0 0 30px rgba(255, 200, 0, 0.7);
+  animation: pulse 0.9s ease-in-out infinite;
+}
+
+.logo-small {
+  position: absolute;
+  left: 840px;
+  top: 52px;
+  width: 240px;
+}
+
+.question {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  top: 300px;
+  height: 134px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  font-size: 64px;
+  line-height: 1.05;
+  padding-top: 0.12em;
+  text-shadow: 0 4px 14px rgba(0, 0, 40, 0.55);
+}
+
+.answers {
+  position: absolute;
+  left: 520px;
+  top: 456px;
+  width: 816px;
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  width: 816px;
+  height: calc(var(--step) - 6px);
+  perspective: 900px;
+
+  > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.bar-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.12em 60px 0 51px;
+  color: #fff;
+  font-size: min(64px, calc(var(--step) * 0.48));
+  text-shadow: 0 3px 8px rgba(40, 0, 60, 0.45);
+  backface-visibility: hidden;
+
+  .text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pts {
+    margin-left: 24px;
+  }
+
+  &.flip {
+    animation: flip-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+  &.shown {
+    color: rgba(255, 255, 255, 0.72);
+    .pts {
+      color: rgba(255, 255, 255, 0.45);
+    }
+  }
+
+  &.hidden {
+    justify-content: center;
+    padding: 0;
+    .num {
+      display: grid;
+      place-items: center;
+      width: calc(var(--step) * 0.68);
+      height: calc(var(--step) * 0.68);
+      padding-top: 0.12em;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #2a5cff, #0a1e8c 70%);
+      border: 5px solid #ffd23f;
+      box-shadow:
+        0 0 18px rgba(255, 210, 63, 0.6),
+        inset 0 -6px 10px rgba(0, 0, 0, 0.35);
+      font-size: calc(var(--step) * 0.42);
+      line-height: 1;
+    }
+  }
+}
+
+.mult-tag {
+  position: absolute;
+  right: 60px;
+  bottom: 40px;
+  color: #ffd23f;
+  font-size: 56px;
+  text-shadow: 0 4px 0 #b86a00;
+}
+
+// ---------------- Banner de ganador ----------------
+.dim {
+  position: absolute;
+  inset: -400px;
+  background: rgba(0, 0, 30, 0.55);
+  animation: fade-in 0.3s both;
+}
+
+.winner-banner {
+  position: absolute;
+  left: 210px;
+  top: 420px;
+  width: 1500px;
+
+  img {
+    width: 100%;
+    display: block;
+  }
+  .banner-pts {
+    position: absolute;
+    left: 66.2%;
+    width: 29.4%;
+    top: 53%;
+    height: 30%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 0.12em;
+    font-size: 120px;
+    color: #0b2fa8;
+  }
+}
+
+// ---------------- Final ----------------
+.logo-final {
+  position: absolute;
+  left: 810px;
+  top: 40px;
+  width: 300px;
+}
+
+.final-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 300px;
+  text-align: center;
+  font-size: 220px;
+  line-height: 1;
+  background: linear-gradient(#fff6b0, #ffd23f 45%, #ff9500);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 0 #9a4a00) drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+}
+
+.final-team {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 560px;
+  text-align: center;
+  font-size: 200px;
+  line-height: 1;
+  color: #fff;
+  text-transform: uppercase;
+  text-shadow: 0 10px 40px rgba(0, 0, 60, 0.6);
+}
+
+.final-scores {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 900px;
+  display: flex;
+  justify-content: center;
+  gap: 120px;
+}
+
+.final-box {
+  position: relative;
+  width: 500px;
+  color: #fff;
+  text-align: center;
+  opacity: 0.8;
+
+  img {
+    width: 100%;
+    display: block;
+  }
+  .team-name {
+    top: 5px;
+    font-size: 30px;
+    line-height: 48px;
+  }
+  .team-score {
+    top: 42px;
+    font-size: 90px;
+    line-height: 135px;
+  }
+  &.win {
+    opacity: 1;
+    animation: turn-glow 1.4s ease-in-out infinite;
+  }
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    top: -40px;
+    border-radius: 3px;
+    animation: fall linear infinite;
+  }
+}
+
+// ---------------- Overlays ----------------
+.strike-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  z-index: 10;
+
+  img {
+    width: 460px;
+    animation: strike-pop 1.4s both;
+    filter: drop-shadow(0 0 40px rgba(255, 0, 0, 0.6));
+  }
+}
+
+.teamback {
+  position: absolute;
+  left: 260px;
+  top: 440px;
+  width: 1400px;
+  z-index: 9;
+}
+
+// ---------------- Pantalla de inicio / estados ----------------
+.start-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  border: 0;
+  background: rgba(2, 10, 60, 0.92);
+  color: #fff;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  img {
+    width: min(40vw, 420px);
+  }
+  span {
+    font-size: 40px;
+  }
+  small {
+    font-size: 20px;
+    opacity: 0.7;
+  }
+}
+
+.status-pill {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  padding: 8px 24px 4px;
+  border-radius: 30px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 18px;
+  z-index: 50;
+  &.error {
+    background: #b00020;
+  }
+}
+
+// ---------------- Animaciones ----------------
+.pop-in {
+  animation: pop-in 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.zoom-in {
+  animation: zoom-in 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  &.delay {
+    animation-delay: 0.35s;
+  }
+}
+.shake {
+  animation:
+    zoom-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both,
+    shake 0.5s 0.5s 3;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes flip-in {
+  from {
+    transform: rotateX(-90deg);
+    opacity: 0;
+  }
+}
+@keyframes strike-pop {
+  0% {
+    opacity: 0;
+    transform: scale(2.4) rotate(-12deg);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(0.92) rotate(0);
+  }
+  28% {
+    transform: scale(1.05);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+@keyframes turn-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 10px rgba(255, 220, 80, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 34px rgba(255, 220, 80, 1));
+  }
+}
+@keyframes pulse {
+  50% {
+    transform: translateX(-50%) scale(1.08);
+  }
+}
+@keyframes shake {
+  25% {
+    translate: -12px 0;
+  }
+  75% {
+    translate: 12px 0;
+  }
+}
+@keyframes fall {
+  to {
+    transform: translateY(1400px) rotate(720deg);
+  }
+}
